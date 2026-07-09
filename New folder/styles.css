@@ -1,0 +1,670 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+/* High-fidelity Color Variables matching the User Design */
+:root {
+  --bg-primary: #0a0d16;
+  --bg-secondary: #0f1320;
+  --bg-card: #111622;
+  --border-color: rgba(255, 255, 255, 0.04);
+  --border-hover: rgba(255, 255, 255, 0.08);
+  
+  --text-main: #ffffff;
+  --text-muted: #5d677a;
+  
+  --holiday-color: #f59e0b; /* Amber Holiday Dot */
+  --holiday-glow: rgba(245, 158, 11, 0.5);
+  
+  /* 7 Neon Light Tube Colors */
+  --light-1-color: #00bfff; /* Cyan */
+  --light-2-color: #d946ef; /* Orchid / Purple-Pink */
+  --light-3-color: #10b981; /* Emerald Green */
+  --light-4-color: #f59e0b; /* Amber / Orange */
+  --light-5-color: #3b82f6; /* Royal Blue */
+  --light-6-color: #f43f5e; /* Rose / Red */
+  --light-7-color: #8b5cf6; /* Violet */
+  
+  --transition-speed: 0.25s;
+}
+
+/* Reset and Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Outfit', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--bg-primary);
+  background-image: 
+    radial-gradient(at 90% 20%, rgba(139, 92, 246, 0.06) 0px, transparent 40%),
+    radial-gradient(at 10% 80%, rgba(59, 130, 246, 0.04) 0px, transparent 40%);
+  background-attachment: fixed;
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-container {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 2.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Page Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 2rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.logo-section h1 {
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.logo-section p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 0.15rem;
+}
+
+.stats-panel {
+  display: flex;
+  gap: 1rem;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.015);
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  min-width: 120px;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.stat-val {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Premium Card Panel */
+.glass-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  padding: 1.75rem;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+}
+
+/* Panel Header styling matching user layout */
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.panel-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.panel-title svg {
+  color: #38bdf8;
+  flex-shrink: 0;
+}
+
+/* Calendar controls on header right */
+.calendar-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.btn {
+  background: #171d2b;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+  padding: 0.45rem 0.85rem;
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn:hover {
+  background: #1e2639;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.btn-nav {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 0.5rem;
+}
+
+.month-display {
+  font-size: 1.1rem;
+  font-weight: 700;
+  min-width: 110px;
+  text-align: center;
+  color: var(--text-main);
+}
+
+/* Dropdowns in header */
+select.btn {
+  padding-right: 1.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+/* Weekdays Row */
+.weekdays-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.75rem;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+
+.weekday {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0;
+}
+
+/* Calendar Days Grid */
+.days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.75rem;
+}
+
+.calendar-day {
+  background: #141a27;
+  border: 1px solid rgba(255, 255, 255, 0.015);
+  border-radius: 0.75rem;
+  aspect-ratio: 1.05;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.calendar-day:hover {
+  background: #18202f;
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+}
+
+.calendar-day.selected {
+  background: #151b29;
+  border: 1.5px solid #00a3ff;
+  box-shadow: 0 0 12px rgba(0, 163, 255, 0.2);
+}
+
+.calendar-day.empty {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.day-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.day-num {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Small amber holiday dot in top right */
+.day-holiday-badge {
+  background: var(--holiday-color);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--holiday-glow);
+  margin-top: 4px;
+}
+
+/* Small vertical capsule pills inside cell */
+.cell-light-pool {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  height: 12px;
+  width: 100%;
+  margin-top: auto;
+  gap: 4px;
+}
+
+.cell-light-pole {
+  flex: 1;
+  height: 100%;
+  border-radius: 2px;
+  background: #181d2a;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.cell-light-pole.active {
+  background: var(--light-color);
+  box-shadow: 0 0 6px var(--light-glow);
+}
+
+/* Inspector / Details Panel */
+.inspector-header-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.inspector-day-name {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.inspector-day-date {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-top: 0.15rem;
+}
+
+.inspector-badges {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.badge {
+  padding: 0.3rem 0.65rem;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.badge-holiday {
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid var(--holiday-color);
+  color: var(--holiday-color);
+}
+
+.badge-override {
+  background: rgba(168, 85, 247, 0.08);
+  border: 1px solid #a855f7;
+  color: #a855f7;
+}
+
+.badge-rule {
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid #38bdf8;
+  color: #38bdf8;
+}
+
+/* Light Pool visualizer card matching user layout */
+.visualizer-card {
+  background: #111520;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  border-radius: 1rem;
+  padding: 2.25rem 1.75rem;
+  margin: 1.5rem 0;
+  position: relative;
+}
+
+.pool-container {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.75rem;
+  height: 220px;
+  align-items: center;
+  justify-items: center;
+}
+
+/* Large Neon Light Pole Slot Track */
+.pole-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: space-between;
+  cursor: pointer;
+  width: 100%;
+}
+
+.neon-pole {
+  width: 12px;
+  height: 175px;
+  background: #161a24;
+  border-radius: 10px;
+  position: relative;
+  transition: all 0.25s ease;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.01);
+}
+
+.pole-wrapper:hover .neon-pole {
+  background: #1b202e;
+}
+
+/* Glowing Gas Filament inside the pole */
+.neon-glow-filament {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 0;
+  border-radius: 4px;
+  background: #fff;
+  transition: all 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+  opacity: 0;
+}
+
+.pole-wrapper.active .neon-glow-filament {
+  height: calc(100% - 16px);
+  background: var(--pole-color);
+  opacity: 1;
+  box-shadow: 
+    inset 0 0 3px #ffffff,
+    0 0 8px var(--pole-color),
+    0 0 18px var(--pole-color);
+}
+
+.pole-index {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 0.75rem;
+}
+
+.pole-wrapper.active .pole-index {
+  color: var(--text-main);
+}
+
+/* Control Controls */
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* Dark row box for holiday status */
+.toggle-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #141923;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.015);
+}
+
+.toggle-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.toggle-title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.toggle-desc {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Switch Toggle Styling */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #2b354a;
+  transition: .3s;
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: .3s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #3b82f6; /* Toggle active blue-indigo */
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+/* Rules / Customizer Panel at the bottom */
+.config-section {
+  grid-column: 1 / -1;
+}
+
+.rules-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.day-rule-card {
+  background: #141a27;
+  border: 1px solid rgba(255, 255, 255, 0.02);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.day-rule-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rule-pills-selector {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+.rule-pill-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.rule-pill-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+}
+
+.rule-pill-btn.active {
+  background: var(--light-color);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 0 10px var(--light-glow);
+}
+
+.rule-info-box {
+  background: rgba(56, 189, 248, 0.04);
+  border: 1px solid rgba(56, 189, 248, 0.1);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #93c5fd;
+}
+
+.rule-info-box strong {
+  color: #38bdf8;
+}
+
+.instructions-alert {
+  background: rgba(139, 92, 246, 0.04);
+  border: 1px solid rgba(139, 92, 246, 0.1);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.instructions-alert svg {
+  color: #a78bfa;
+  flex-shrink: 0;
+}
+
+.instructions-alert-content {
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: #c084fc;
+}
+
+.instructions-alert-content h4 {
+  color: #c084fc;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+/* Banner Alert Info */
+.banner {
+  background: linear-gradient(90deg, rgba(6, 182, 212, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.08);
+  border-radius: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Terminal style text table container */
+#calendar-terminal-container {
+  display: none;
+  background: #050811;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  font-family: 'Courier New', Courier, monospace;
+  white-space: pre;
+  overflow-x: auto;
+  color: #10b981;
+  line-height: 1.5;
+  font-size: 0.82rem;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.9);
+}
+
+footer {
+  text-align: center;
+  padding: 2rem 0;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--border-color);
+  margin-top: auto;
+}
